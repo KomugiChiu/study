@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17624f">
-  <meta name="description" content="國小四年級四則運算順序比較：先算括號，再乘除，後加減。比較十二組算式，練習判斷大小並查看計算步驟。">
+  <meta name="description" content="國小四年級四則運算順序比較：先算括號，再乘除，後加減。比較十二組算式，練習判斷等於或不等於並查看計算步驟。">
   <title>小小數學家｜運算順序比較</title>
   <style>
     :root { color-scheme: light; --ink: #183c34; --green: #17624f; --muted: #526960; --line: #d6e3dc; }
@@ -97,7 +97,7 @@
     .expression { font-size: clamp(17px, 2.1vw, 23px); font-weight: 750; line-height: 1.6; overflow-wrap: normal; }
     .unknown { border: 1px dashed #aac7b9; border-radius: 7px; background: #edf5f0; color: var(--green); font-weight: 700; }
     .choices { display: flex; gap: 8px; }
-    .choice { flex: 1; color: var(--green); background: #fff; border: 1px solid #aac7b9; border-radius: 10px; cursor: pointer; font-size: 24px; line-height: 1; min-height: 48px; font-weight: 750; }
+    .choice { flex: 1; color: var(--green); background: #fff; border: 1px solid #aac7b9; border-radius: 10px; cursor: pointer; font-size: 18px; line-height: 1.4; min-height: 48px; font-weight: 750; }
     .choice:hover { background: #edf5f0; }
     .choice[aria-pressed="true"] { background: var(--green); color: white; border-color: var(--green); }
     .choice:focus-visible, summary:focus-visible { outline: 3px solid #b57b0a; outline-offset: 4px; }
@@ -119,9 +119,9 @@
   </header>
   <main class="wrap">
     <section class="hero" aria-labelledby="page-title">
-      <div><p class="eyebrow">四則運算</p><h1 id="page-title">先乘除，後加減。</h1><p class="intro">相同的數字，加上括號後，答案可能不一樣。先判斷哪一步要算，再比較左右兩邊的大小。</p></div>
+      <div><p class="eyebrow">四則運算</p><h1 id="page-title">先乘除，後加減。</h1><p class="intro">相同的數字，加上括號後，答案可能不一樣。先判斷哪一步要算，再判斷左右兩邊的答案是否相同。</p></div>
     </section>
-    <nav class="practice-nav" aria-label="四則運算練習"><a href="./arithmetic.html">練習（一）</a><a href="./arithmetic-2.html">練習（二）</a><a href="./arithmetic-order.html" aria-current="page">運算順序比較</a></nav>
+    <nav class="practice-nav" aria-label="四則運算練習"><a href="./arithmetic.html">練習（一）</a><a href="./arithmetic-2.html">練習（二）</a><a href="./arithmetic-order.html" aria-current="page">運算順序比較（一）</a><a href="./arithmetic-order-2.html">運算順序比較（二）</a></nav>
     <section class="rules" aria-labelledby="rules-title"><h2 id="rules-title">運算順序</h2><ol><li>有括號，先算括號裡的算式。</li><li>沒有括號時，先算乘法和除法，再算加法和減法。</li><li>乘除的優先順序相同，加減的優先順序也相同，各自從左到右算。括號裡也遵守這些規則。</li></ol></section>
     <section class="worked" aria-labelledby="worked-title">
       <h2 id="worked-title">比一比，括號有什麼影響？</h2>
@@ -129,95 +129,95 @@
         <div class="panel"><h4>先算乘法</h4><p class="formula">3 + <mark>15 × 4</mark><br>＝ 3 + 60<br>＝ 63</p><p>先算 15 × 4。</p></div>
         <div class="panel"><h4>先算括號</h4><p class="formula"><mark>(3 + 15)</mark> × 4<br>＝ 18 × 4<br>＝ 72</p><p>先算 3 + 15。</p></div>
       </div>
-      <p class="result">63 ≠ 72，所以 3 + 15 × 4 &lt; (3 + 15) × 4</p>
+      <p class="result">63 ≠ 72，所以 3 + 15 × 4 ≠ (3 + 15) × 4</p>
       <p class="context">想像有 4 袋貼紙。左邊是每袋 15 張，另外還有 3 張。右邊是每袋都有 3 + 15 張。兩邊的總張數不同。</p>
     </section>
-    <div class="section-title"><h2>比較練習</h2><p>共 12 題</p></div>
-    <p class="intro" style="margin-bottom:18px">先算左右兩個算式，再選出正確的比較符號（&lt;、＝、&gt;）。也可以打開答案，看每一步怎麼算。</p>
+    <div class="section-title"><h2>比較練習（一）</h2><p>共 12 題</p></div>
+    <p class="intro" style="margin-bottom:18px">先算左右兩個算式，再判斷兩邊是等於（＝）或不等於（≠）。也可以打開答案，看每一步怎麼算。</p>
     <section class="questions" aria-label="運算順序比較練習">
-      <article class="card" data-answer="&lt;" aria-labelledby="q1">
+      <article class="card" data-answer="≠" aria-labelledby="q1">
         <div class="card-head"><span class="number">01</span><h3 id="q1">加法和乘法</h3></div>
         <div class="comparison"><span class="expression">8 + 6 × 3</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">(8 + 6) × 3</span></div>
-        <div class="choices" role="group" aria-label="第 1 題的比較符號" hidden><button type="button" class="choice" data-value="&lt;" aria-label="小於" aria-pressed="false">&lt;</button><button type="button" class="choice" data-value="=" aria-label="等於" aria-pressed="false">=</button><button type="button" class="choice" data-value="&gt;" aria-label="大於" aria-pressed="false">&gt;</button></div>
+        <div class="choices" role="group" aria-label="第 1 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
         <p class="feedback" role="status"></p>
-        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">8 + 6 × 3<br>＝ 8 + 18<br>＝ 26</p></div><div class="panel"><h4>右邊</h4><p class="formula">(8 + 6) × 3<br>＝ 14 × 3<br>＝ 42</p></div></div><p class="result">26 &lt; 42，所以左邊小於右邊。</p></div></details>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">8 + 6 × 3<br>＝ 8 + 18<br>＝ 26</p></div><div class="panel"><h4>右邊</h4><p class="formula">(8 + 6) × 3<br>＝ 14 × 3<br>＝ 42</p></div></div><p class="result">26 ≠ 42，所以左邊不等於右邊。</p></div></details>
       </article>
-      <article class="card" data-answer="&lt;" aria-labelledby="q2">
+      <article class="card" data-answer="≠" aria-labelledby="q2">
         <div class="card-head"><span class="number">02</span><h3 id="q2">減法和乘法</h3></div>
         <div class="comparison"><span class="expression">30 − 4 × 5</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">(30 − 4) × 5</span></div>
-        <div class="choices" role="group" aria-label="第 2 題的比較符號" hidden><button type="button" class="choice" data-value="&lt;" aria-label="小於" aria-pressed="false">&lt;</button><button type="button" class="choice" data-value="=" aria-label="等於" aria-pressed="false">=</button><button type="button" class="choice" data-value="&gt;" aria-label="大於" aria-pressed="false">&gt;</button></div>
+        <div class="choices" role="group" aria-label="第 2 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
         <p class="feedback" role="status"></p>
-        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">30 − 4 × 5<br>＝ 30 − 20<br>＝ 10</p></div><div class="panel"><h4>右邊</h4><p class="formula">(30 − 4) × 5<br>＝ 26 × 5<br>＝ 130</p></div></div><p class="result">10 &lt; 130，所以左邊小於右邊。</p></div></details>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">30 − 4 × 5<br>＝ 30 − 20<br>＝ 10</p></div><div class="panel"><h4>右邊</h4><p class="formula">(30 − 4) × 5<br>＝ 26 × 5<br>＝ 130</p></div></div><p class="result">10 ≠ 130，所以左邊不等於右邊。</p></div></details>
       </article>
-      <article class="card" data-answer="&gt;" aria-labelledby="q3">
+      <article class="card" data-answer="≠" aria-labelledby="q3">
         <div class="card-head"><span class="number">03</span><h3 id="q3">加法和除法</h3></div>
         <div class="comparison"><span class="expression">18 + 24 ÷ 6</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">(18 + 24) ÷ 6</span></div>
-        <div class="choices" role="group" aria-label="第 3 題的比較符號" hidden><button type="button" class="choice" data-value="&lt;" aria-label="小於" aria-pressed="false">&lt;</button><button type="button" class="choice" data-value="=" aria-label="等於" aria-pressed="false">=</button><button type="button" class="choice" data-value="&gt;" aria-label="大於" aria-pressed="false">&gt;</button></div>
+        <div class="choices" role="group" aria-label="第 3 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
         <p class="feedback" role="status"></p>
-        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">18 + 24 ÷ 6<br>＝ 18 + 4<br>＝ 22</p></div><div class="panel"><h4>右邊</h4><p class="formula">(18 + 24) ÷ 6<br>＝ 42 ÷ 6<br>＝ 7</p></div></div><p class="result">22 &gt; 7，所以左邊大於右邊。</p></div></details>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">18 + 24 ÷ 6<br>＝ 18 + 4<br>＝ 22</p></div><div class="panel"><h4>右邊</h4><p class="formula">(18 + 24) ÷ 6<br>＝ 42 ÷ 6<br>＝ 7</p></div></div><p class="result">22 ≠ 7，所以左邊不等於右邊。</p></div></details>
       </article>
-      <article class="card" data-answer="&gt;" aria-labelledby="q4">
+      <article class="card" data-answer="≠" aria-labelledby="q4">
         <div class="card-head"><span class="number">04</span><h3 id="q4">減法和除法</h3></div>
         <div class="comparison"><span class="expression">48 − 24 ÷ 6</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">(48 − 24) ÷ 6</span></div>
-        <div class="choices" role="group" aria-label="第 4 題的比較符號" hidden><button type="button" class="choice" data-value="&lt;" aria-label="小於" aria-pressed="false">&lt;</button><button type="button" class="choice" data-value="=" aria-label="等於" aria-pressed="false">=</button><button type="button" class="choice" data-value="&gt;" aria-label="大於" aria-pressed="false">&gt;</button></div>
+        <div class="choices" role="group" aria-label="第 4 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
         <p class="feedback" role="status"></p>
-        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">48 − 24 ÷ 6<br>＝ 48 − 4<br>＝ 44</p></div><div class="panel"><h4>右邊</h4><p class="formula">(48 − 24) ÷ 6<br>＝ 24 ÷ 6<br>＝ 4</p></div></div><p class="result">44 &gt; 4，所以左邊大於右邊。</p></div></details>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">48 − 24 ÷ 6<br>＝ 48 − 4<br>＝ 44</p></div><div class="panel"><h4>右邊</h4><p class="formula">(48 − 24) ÷ 6<br>＝ 24 ÷ 6<br>＝ 4</p></div></div><p class="result">44 ≠ 4，所以左邊不等於右邊。</p></div></details>
       </article>
-      <article class="card" data-answer="&lt;" aria-labelledby="q5">
+      <article class="card" data-answer="≠" aria-labelledby="q5">
         <div class="card-head"><span class="number">05</span><h3 id="q5">乘法和加法</h3></div>
         <div class="comparison"><span class="expression">6 × 4 + 3</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">6 × (4 + 3)</span></div>
-        <div class="choices" role="group" aria-label="第 5 題的比較符號" hidden><button type="button" class="choice" data-value="&lt;" aria-label="小於" aria-pressed="false">&lt;</button><button type="button" class="choice" data-value="=" aria-label="等於" aria-pressed="false">=</button><button type="button" class="choice" data-value="&gt;" aria-label="大於" aria-pressed="false">&gt;</button></div>
+        <div class="choices" role="group" aria-label="第 5 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
         <p class="feedback" role="status"></p>
-        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">6 × 4 + 3<br>＝ 24 + 3<br>＝ 27</p></div><div class="panel"><h4>右邊</h4><p class="formula">6 × (4 + 3)<br>＝ 6 × 7<br>＝ 42</p></div></div><p class="result">27 &lt; 42，所以左邊小於右邊。</p></div></details>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">6 × 4 + 3<br>＝ 24 + 3<br>＝ 27</p></div><div class="panel"><h4>右邊</h4><p class="formula">6 × (4 + 3)<br>＝ 6 × 7<br>＝ 42</p></div></div><p class="result">27 ≠ 42，所以左邊不等於右邊。</p></div></details>
       </article>
-      <article class="card" data-answer="&gt;" aria-labelledby="q6">
+      <article class="card" data-answer="≠" aria-labelledby="q6">
         <div class="card-head"><span class="number">06</span><h3 id="q6">除法和加法</h3></div>
         <div class="comparison"><span class="expression">36 ÷ 6 + 3</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">36 ÷ (6 + 3)</span></div>
-        <div class="choices" role="group" aria-label="第 6 題的比較符號" hidden><button type="button" class="choice" data-value="&lt;" aria-label="小於" aria-pressed="false">&lt;</button><button type="button" class="choice" data-value="=" aria-label="等於" aria-pressed="false">=</button><button type="button" class="choice" data-value="&gt;" aria-label="大於" aria-pressed="false">&gt;</button></div>
+        <div class="choices" role="group" aria-label="第 6 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
         <p class="feedback" role="status"></p>
-        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">36 ÷ 6 + 3<br>＝ 6 + 3<br>＝ 9</p></div><div class="panel"><h4>右邊</h4><p class="formula">36 ÷ (6 + 3)<br>＝ 36 ÷ 9<br>＝ 4</p></div></div><p class="result">9 &gt; 4，所以左邊大於右邊。</p></div></details>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">36 ÷ 6 + 3<br>＝ 6 + 3<br>＝ 9</p></div><div class="panel"><h4>右邊</h4><p class="formula">36 ÷ (6 + 3)<br>＝ 36 ÷ 9<br>＝ 4</p></div></div><p class="result">9 ≠ 4，所以左邊不等於右邊。</p></div></details>
       </article>
-      <article class="card" data-answer="&lt;" aria-labelledby="q7">
+      <article class="card" data-answer="≠" aria-labelledby="q7">
         <div class="card-head"><span class="number">07</span><h3 id="q7">乘法和減法</h3></div>
         <div class="comparison"><span class="expression">8 × (9 − 4)</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">8 × 9 − 4</span></div>
-        <div class="choices" role="group" aria-label="第 7 題的比較符號" hidden><button type="button" class="choice" data-value="&lt;" aria-label="小於" aria-pressed="false">&lt;</button><button type="button" class="choice" data-value="=" aria-label="等於" aria-pressed="false">=</button><button type="button" class="choice" data-value="&gt;" aria-label="大於" aria-pressed="false">&gt;</button></div>
+        <div class="choices" role="group" aria-label="第 7 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
         <p class="feedback" role="status"></p>
-        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">8 × (9 − 4)<br>＝ 8 × 5<br>＝ 40</p></div><div class="panel"><h4>右邊</h4><p class="formula">8 × 9 − 4<br>＝ 72 − 4<br>＝ 68</p></div></div><p class="result">40 &lt; 68，所以左邊小於右邊。</p></div></details>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">8 × (9 − 4)<br>＝ 8 × 5<br>＝ 40</p></div><div class="panel"><h4>右邊</h4><p class="formula">8 × 9 − 4<br>＝ 72 − 4<br>＝ 68</p></div></div><p class="result">40 ≠ 68，所以左邊不等於右邊。</p></div></details>
       </article>
-      <article class="card" data-answer="&gt;" aria-labelledby="q8">
+      <article class="card" data-answer="≠" aria-labelledby="q8">
         <div class="card-head"><span class="number">08</span><h3 id="q8">除法和減法</h3></div>
         <div class="comparison"><span class="expression">36 ÷ (9 − 3)</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">36 ÷ 9 − 3</span></div>
-        <div class="choices" role="group" aria-label="第 8 題的比較符號" hidden><button type="button" class="choice" data-value="&lt;" aria-label="小於" aria-pressed="false">&lt;</button><button type="button" class="choice" data-value="=" aria-label="等於" aria-pressed="false">=</button><button type="button" class="choice" data-value="&gt;" aria-label="大於" aria-pressed="false">&gt;</button></div>
+        <div class="choices" role="group" aria-label="第 8 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
         <p class="feedback" role="status"></p>
-        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">36 ÷ (9 − 3)<br>＝ 36 ÷ 6<br>＝ 6</p></div><div class="panel"><h4>右邊</h4><p class="formula">36 ÷ 9 − 3<br>＝ 4 − 3<br>＝ 1</p></div></div><p class="result">6 &gt; 1，所以左邊大於右邊。</p></div></details>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">36 ÷ (9 − 3)<br>＝ 36 ÷ 6<br>＝ 6</p></div><div class="panel"><h4>右邊</h4><p class="formula">36 ÷ 9 − 3<br>＝ 4 − 3<br>＝ 1</p></div></div><p class="result">6 ≠ 1，所以左邊不等於右邊。</p></div></details>
       </article>
       <article class="card" data-answer="=" aria-labelledby="q9">
-        <div class="card-head"><span class="number">09</span><h3 id="q9">括號不一定改變答案</h3></div>
+        <div class="card-head"><span class="number">09</span><h3 id="q9">加法、乘法與括號</h3></div>
         <div class="comparison"><span class="expression">7 + 5 × 4</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">7 + (5 × 4)</span></div>
-        <div class="choices" role="group" aria-label="第 9 題的比較符號" hidden><button type="button" class="choice" data-value="&lt;" aria-label="小於" aria-pressed="false">&lt;</button><button type="button" class="choice" data-value="=" aria-label="等於" aria-pressed="false">=</button><button type="button" class="choice" data-value="&gt;" aria-label="大於" aria-pressed="false">&gt;</button></div>
+        <div class="choices" role="group" aria-label="第 9 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
         <p class="feedback" role="status"></p>
-        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">7 + 5 × 4<br>＝ 7 + 20<br>＝ 27</p></div><div class="panel"><h4>右邊</h4><p class="formula">7 + (5 × 4)<br>＝ 7 + 20<br>＝ 27</p></div></div><p class="result">27 = 27，所以左邊等於右邊。</p></div></details>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">7 + 5 × 4<br>＝ 7 + 20<br>＝ 27</p></div><div class="panel"><h4>右邊</h4><p class="formula">7 + (5 × 4)<br>＝ 7 + 20<br>＝ 27</p></div></div><p class="result">27 ＝ 27，所以左邊等於右邊。</p></div></details>
       </article>
-      <article class="card" data-answer="&gt;" aria-labelledby="q10">
+      <article class="card" data-answer="≠" aria-labelledby="q10">
         <div class="card-head"><span class="number">10</span><h3 id="q10">只有乘法和除法</h3></div>
         <div class="comparison"><span class="expression">48 ÷ 6 × 2</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">48 ÷ (6 × 2)</span></div>
-        <div class="choices" role="group" aria-label="第 10 題的比較符號" hidden><button type="button" class="choice" data-value="&lt;" aria-label="小於" aria-pressed="false">&lt;</button><button type="button" class="choice" data-value="=" aria-label="等於" aria-pressed="false">=</button><button type="button" class="choice" data-value="&gt;" aria-label="大於" aria-pressed="false">&gt;</button></div>
+        <div class="choices" role="group" aria-label="第 10 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
         <p class="feedback" role="status"></p>
-        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">48 ÷ 6 × 2<br>＝ 8 × 2<br>＝ 16</p></div><div class="panel"><h4>右邊</h4><p class="formula">48 ÷ (6 × 2)<br>＝ 48 ÷ 12<br>＝ 4</p></div></div><p class="result">16 &gt; 4，所以左邊大於右邊。</p></div></details>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">48 ÷ 6 × 2<br>＝ 8 × 2<br>＝ 16</p></div><div class="panel"><h4>右邊</h4><p class="formula">48 ÷ (6 × 2)<br>＝ 48 ÷ 12<br>＝ 4</p></div></div><p class="result">16 ≠ 4，所以左邊不等於右邊。</p></div></details>
       </article>
-      <article class="card" data-answer="&gt;" aria-labelledby="q11">
+      <article class="card" data-answer="≠" aria-labelledby="q11">
         <div class="card-head"><span class="number">11</span><h3 id="q11">只有加法和減法</h3></div>
         <div class="comparison"><span class="expression">30 − 12 + 5</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">30 − (12 + 5)</span></div>
-        <div class="choices" role="group" aria-label="第 11 題的比較符號" hidden><button type="button" class="choice" data-value="&lt;" aria-label="小於" aria-pressed="false">&lt;</button><button type="button" class="choice" data-value="=" aria-label="等於" aria-pressed="false">=</button><button type="button" class="choice" data-value="&gt;" aria-label="大於" aria-pressed="false">&gt;</button></div>
+        <div class="choices" role="group" aria-label="第 11 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
         <p class="feedback" role="status"></p>
-        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">30 − 12 + 5<br>＝ 18 + 5<br>＝ 23</p></div><div class="panel"><h4>右邊</h4><p class="formula">30 − (12 + 5)<br>＝ 30 − 17<br>＝ 13</p></div></div><p class="result">23 &gt; 13，所以左邊大於右邊。</p></div></details>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">30 − 12 + 5<br>＝ 18 + 5<br>＝ 23</p></div><div class="panel"><h4>右邊</h4><p class="formula">30 − (12 + 5)<br>＝ 30 − 17<br>＝ 13</p></div></div><p class="result">23 ≠ 13，所以左邊不等於右邊。</p></div></details>
       </article>
       <article class="card" data-answer="=" aria-labelledby="q12">
         <div class="card-head"><span class="number">12</span><h3 id="q12">同時有乘除和加法</h3></div>
         <div class="comparison"><span class="expression">5 × 4 + 18 ÷ 3</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">(5 × 4) + (18 ÷ 3)</span></div>
-        <div class="choices" role="group" aria-label="第 12 題的比較符號" hidden><button type="button" class="choice" data-value="&lt;" aria-label="小於" aria-pressed="false">&lt;</button><button type="button" class="choice" data-value="=" aria-label="等於" aria-pressed="false">=</button><button type="button" class="choice" data-value="&gt;" aria-label="大於" aria-pressed="false">&gt;</button></div>
+        <div class="choices" role="group" aria-label="第 12 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
         <p class="feedback" role="status"></p>
-        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">5 × 4 + 18 ÷ 3<br>＝ 20 + 18 ÷ 3<br>＝ 20 + 6<br>＝ 26</p></div><div class="panel"><h4>右邊</h4><p class="formula">(5 × 4) + (18 ÷ 3)<br>＝ 20 + (18 ÷ 3)<br>＝ 20 + 6<br>＝ 26</p></div></div><p class="result">26 = 26，所以左邊等於右邊。</p></div></details>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">5 × 4 + 18 ÷ 3<br>＝ 20 + 18 ÷ 3<br>＝ 20 + 6<br>＝ 26</p></div><div class="panel"><h4>右邊</h4><p class="formula">(5 × 4) + (18 ÷ 3)<br>＝ 20 + (18 ÷ 3)<br>＝ 20 + 6<br>＝ 26</p></div></div><p class="result">26 ＝ 26，所以左邊等於右邊。</p></div></details>
       </article>
     </section>
   </main>

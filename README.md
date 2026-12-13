@@ -12,7 +12,7 @@
 
 - [練習（一）](https://komugichiu.github.io/study/arithmetic.html)
 - [練習（二）](https://komugichiu.github.io/study/arithmetic-2.html)
-- [運算順序比較](https://komugichiu.github.io/study/arithmetic-order.html)：先算括號、先乘除後加減，以及同級運算由左到右，含 12 組算式大小比較題與分步解說。
+- [運算順序比較（一）](https://komugichiu.github.io/study/arithmetic-order.html)與[（二）](https://komugichiu.github.io/study/arithmetic-order-2.html)：各 12 題，共 24 題，練習先算括號、先乘除後加減及同級運算由左到右。判斷算式等於或不等於，可查看分步解說。
 
 每題有兩個獨立按鈕：
 
@@ -32,7 +32,8 @@
 - `index.html`：學習首頁，國語與數學分區陳列。
 - `arithmetic.html`：四則運算練習，包含所有題目、樣式與互動程式。
 - `arithmetic-2.html`：第二回四則運算練習，10 題全新應用題，含數量關係與分步解說。
-- `arithmetic-order.html`：運算順序比較示範與 12 題互動練習。
+- `arithmetic-order.html`：運算順序比較（一），12 題互動練習。
+- `arithmetic-order-2.html`：運算順序比較（二），12 題新練習。
 - `idioms.html`：四上第 7～12 課成語。
 - `idioms-grade4b-1-6.html`：四下第 1～6 課成語。
 - `idioms-grade4b-7-12.html`：四下第 7～12 課成語。

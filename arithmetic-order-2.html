@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17624f">
+  <meta name="description" content="國小四年級四則運算順序比較：先算括號，再乘除，後加減。比較十二組算式，練習判斷等於或不等於並查看計算步驟。">
+  <title>小小數學家｜運算順序比較（二）</title>
+  <style>
+    :root { color-scheme: light; --ink: #183c34; --green: #17624f; --muted: #526960; --line: #d6e3dc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f7f4; color: var(--ink); font-family: system-ui, -apple-system, "Noto Sans TC", "Microsoft JhengHei", sans-serif; font-size: 18px; line-height: 1.8; }
+    button { font: inherit; }
+    .wrap { width: min(1100px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { background: #fff; border-bottom: 1px solid var(--line); }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 800; letter-spacing: .06em; }
+    .brand-icon { display: grid; place-items: center; width: 38px; height: 38px; background: var(--green); border-radius: 12px; color: white; font-size: 28px; line-height: 1; }
+    .grade { color: var(--muted); font-size: 15px; }
+    .grade a { color: var(--green); text-underline-offset: 4px; }
+    .hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; padding-block: 54px 36px; }
+    .eyebrow { margin: 0 0 10px; color: var(--green); font-size: 15px; font-weight: 700; letter-spacing: .12em; }
+    h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.45; letter-spacing: .02em; margin: 0 0 16px; }
+    .intro { color: var(--muted); max-width: 640px; margin: 0; }
+    .symbols { display: grid; grid-template-columns: repeat(2, 66px); gap: 10px; transform: rotate(7deg); margin-right: 14px; }
+    .symbols span { display: grid; place-items: center; width: 66px; height: 66px; border-radius: 18px; font-weight: 700; font-size: 42px; line-height: 1; background: #dcece4; color: var(--green); }
+    .symbols span:nth-child(2), .symbols span:nth-child(3) { background: #f6df9a; color: #715018; }
+    .guide { display: flex; gap: 12px; align-items: baseline; padding: 18px 22px; background: #e4efe8; border-radius: 14px; margin-bottom: 38px; font-size: 16px; }
+    .guide strong { flex-shrink: 0; color: var(--green); }
+    .section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    h2 { font-size: 22px; margin: 0; }
+    .section-title p { color: var(--muted); font-size: 15px; margin: 0; }
+    .questions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+    .card { border: 1px solid var(--line); border-radius: 20px; background: #fff; padding: 28px; box-shadow: 0 4px 14px #183c3404; }
+    .card-head { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
+    .number { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #eaf2ed; color: var(--green); font-size: 15px; font-weight: 800; flex-shrink: 0; }
+    h3 { margin: 0; font-size: 16px; color: var(--muted); font-weight: 600; }
+    .question { font-size: 19px; line-height: 1.9; margin: 0 0 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .toggle { border: 1px solid var(--green); border-radius: 10px; padding: 10px 16px; cursor: pointer; font-size: 16px; font-weight: 650; min-height: 48px; background: var(--green); color: #fff; transition: background .15s; }
+    .toggle:hover { background: #104d3d; }
+    .toggle.secondary { background: #fff; color: var(--green); border-color: #aac7b9; }
+    .toggle.secondary:hover { background: #edf5f0; }
+    .toggle:focus-visible { outline: 3px solid #b57b0a; outline-offset: 4px; }
+    .panel { margin-top: 16px; padding: 18px; border-radius: 12px; background: #edf5f0; overflow-wrap: anywhere; }
+    .panel.explanation { background: #fff8e7; }
+    .panel h4 { margin: 0 0 6px; font-size: 15px; color: var(--green); }
+    .panel.explanation h4 { color: #785318; }
+    .panel p { margin: 0; font-size: 17px; }
+    .panel .formula { font-size: 20px; font-weight: 750; line-height: 1.8; }
+    .panel .steps { margin: 10px 0 0; padding-left: 1.5em; font-size: 17px; }
+    .panel .steps li + li { margin-top: 8px; }
+    .practice-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px; }
+    .practice-nav a { padding: 9px 18px; border: 1px solid #aac7b9; border-radius: 10px; background: #fff; color: var(--green); text-decoration: none; font-size: 16px; font-weight: 650; }
+    .practice-nav a[aria-current="page"] { background: var(--green); border-color: var(--green); color: #fff; }
+    .practice-nav a:hover { background: #e4efe8; color: var(--ink); }
+    .practice-nav a:focus-visible { outline: 3px solid #b57b0a; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    footer { padding-block: 42px 32px; color: var(--muted); text-align: center; font-size: 15px; }
+    noscript p { padding: 16px; border: 1px solid var(--line); background: #fff8e7; }
+    @media (max-width: 760px) {
+      .wrap { width: min(600px, calc(100% - 32px)); }
+      .topbar .wrap { padding-block: 15px; }
+      .brand { font-size: 18px; gap: 8px; }
+      .grade { font-size: 14px; }
+      .hero { grid-template-columns: 1fr; gap: 0; padding-block: 34px 26px; }
+      .symbols { display: none; }
+      .guide { display: block; padding: 16px 18px; margin-bottom: 28px; }
+      .guide strong { display: block; margin-bottom: 4px; }
+      .questions { grid-template-columns: 1fr; gap: 18px; }
+      .card { padding: 23px; }
+      .section-title { align-items: center; }
+      .section-title p { font-size: 14px; }
+    }
+    @media (max-width: 380px) {
+      .topbar .wrap { flex-wrap: wrap; gap: 4px; }
+      .actions { flex-direction: column; }
+      .toggle { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { .toggle { transition: none; } }
+  
+    .hero { padding-block: 42px 26px; grid-template-columns: 1fr; }
+    .rules { margin: 0 0 30px; padding: 20px 24px; border-radius: 14px; background: #e4efe8; }
+    .rules ol { margin: 8px 0 0; padding-left: 1.5em; }
+    .rules h2 { color: var(--green); }
+    .worked { background: white; border: 1px solid var(--line); padding: 26px; border-radius: 20px; margin-bottom: 34px; }
+    .worked h2 { margin-bottom: 14px; }
+    .worked-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .worked-steps .panel { margin: 0; padding: 14px; }
+    .worked-steps .formula { font-size: clamp(17px, 2.4vw, 23px); font-variant-numeric: tabular-nums; overflow-wrap: normal; }
+    .worked-steps .panel:nth-child(2) { background: #fff8e7; }
+    .worked-steps .panel:nth-child(2) h4 { color: #785318; }
+    mark { background: #f6df9a; color: #4d3610; padding: 2px 3px; border-radius: 4px; }
+    .result { font-size: 19px; font-weight: 750; text-align: center; color: var(--green); margin: 16px 0 0; }
+    .worked .context { color: var(--muted); margin: 16px 0 0; font-size: 16px; }
+    .comparison { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); align-items: center; gap: 6px; margin: 0 0 16px; text-align: center; }
+    .expression { font-size: clamp(17px, 2.1vw, 23px); font-weight: 750; line-height: 1.6; overflow-wrap: normal; }
+    .unknown { border: 1px dashed #aac7b9; border-radius: 7px; background: #edf5f0; color: var(--green); font-weight: 700; }
+    .choices { display: flex; gap: 8px; }
+    .choice { flex: 1; color: var(--green); background: #fff; border: 1px solid #aac7b9; border-radius: 10px; cursor: pointer; font-size: 18px; line-height: 1.4; min-height: 48px; font-weight: 750; }
+    .choice:hover { background: #edf5f0; }
+    .choice[aria-pressed="true"] { background: var(--green); color: white; border-color: var(--green); }
+    .choice:focus-visible, summary:focus-visible { outline: 3px solid #b57b0a; outline-offset: 4px; }
+    .feedback { min-height: 1.8em; font-size: 16px; margin: 8px 0; color: var(--green); font-weight: 650; }
+    .feedback:empty { min-height: 0; margin: 0; }
+    .feedback[data-correct="false"] { color: #785318; }
+    .solution { margin-top: 12px; }
+    .solution summary { cursor: pointer; color: var(--green); font-weight: 650; font-size: 16px; border: 1px solid #aac7b9; border-radius: 10px; padding: 12px 14px; }
+    .solution[open] summary { margin-bottom: 12px; }
+    @media (max-width: 760px) { .hero { padding-block: 30px 22px; } .rules { padding: 18px; } .worked { padding: 18px; } .card { padding: 18px; } .comparison { grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); gap: 4px; } .worked-steps { gap: 8px; } .worked-steps .panel { padding: 10px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">＋</span>小小數學家</div>
+      <nav class="grade" aria-label="學習導覽"><a href="./index.html#math">學習首頁</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div><p class="eyebrow">四則運算</p><h1 id="page-title">先乘除，後加減。</h1><p class="intro">相同的數字，加上括號後，答案可能不一樣。先判斷哪一步要算，再判斷左右兩邊的答案是否相同。</p></div>
+    </section>
+    <nav class="practice-nav" aria-label="四則運算練習"><a href="./arithmetic.html">練習（一）</a><a href="./arithmetic-2.html">練習（二）</a><a href="./arithmetic-order.html">運算順序比較（一）</a><a href="./arithmetic-order-2.html" aria-current="page">運算順序比較（二）</a></nav>
+    <section class="rules" aria-labelledby="rules-title"><h2 id="rules-title">運算順序</h2><ol><li>有括號，先算括號裡的算式。</li><li>沒有括號時，先算乘法和除法，再算加法和減法。</li><li>乘除的優先順序相同，加減的優先順序也相同，各自從左到右算。括號裡也遵守這些規則。</li></ol></section>
+    <section class="worked" aria-labelledby="worked-title">
+      <h2 id="worked-title">有括號，答案也可能相同。</h2>
+      <div class="worked-steps">
+        <div class="panel"><h4>先算乘法</h4><p class="formula">6 + <mark>4 × 3</mark><br>＝ 6 + 12<br>＝ 18</p><p>先算 4 × 3。</p></div>
+        <div class="panel"><h4>先算括號</h4><p class="formula">6 + <mark>(4 × 3)</mark><br>＝ 6 + 12<br>＝ 18</p><p>一樣先算 4 × 3。</p></div>
+      </div>
+      <p class="result">18 ＝ 18，所以 6 + 4 × 3 ＝ 6 + (4 × 3)</p>
+      <p class="context">括號圈住本來就要先算的乘法時，這兩個算式的運算順序相同，答案也相同。</p>
+    </section>
+    <div class="section-title"><h2>比較練習（二）</h2><p>共 12 題</p></div>
+    <p class="intro" style="margin-bottom:18px">先算左右兩個算式，再判斷兩邊是等於（＝）或不等於（≠）。也可以打開答案，看每一步怎麼算。</p>
+    <section class="questions" aria-label="運算順序比較練習">
+      <article class="card" data-answer="≠" aria-labelledby="q1">
+        <div class="card-head"><span class="number">01</span><h3 id="q1">加法和乘法</h3></div>
+        <div class="comparison"><span class="expression">9 + 4 × 5</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">(9 + 4) × 5</span></div>
+        <div class="choices" role="group" aria-label="第 1 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
+        <p class="feedback" role="status"></p>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">9 + 4 × 5<br>＝ 9 + 20<br>＝ 29</p></div><div class="panel"><h4>右邊</h4><p class="formula">(9 + 4) × 5<br>＝ 13 × 5<br>＝ 65</p></div></div><p class="result">29 ≠ 65，所以左邊不等於右邊。</p></div></details>
+      </article>
+      <article class="card" data-answer="=" aria-labelledby="q2">
+        <div class="card-head"><span class="number">02</span><h3 id="q2">除法和加法</h3></div>
+        <div class="comparison"><span class="expression">42 ÷ 7 + 2</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">(42 ÷ 7) + 2</span></div>
+        <div class="choices" role="group" aria-label="第 2 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
+        <p class="feedback" role="status"></p>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">42 ÷ 7 + 2<br>＝ 6 + 2<br>＝ 8</p></div><div class="panel"><h4>右邊</h4><p class="formula">(42 ÷ 7) + 2<br>＝ 6 + 2<br>＝ 8</p></div></div><p class="result">8 ＝ 8，所以左邊等於右邊。</p></div></details>
+      </article>
+      <article class="card" data-answer="≠" aria-labelledby="q3">
+        <div class="card-head"><span class="number">03</span><h3 id="q3">乘法和加法</h3></div>
+        <div class="comparison"><span class="expression">9 × (6 + 2)</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">9 × 6 + 2</span></div>
+        <div class="choices" role="group" aria-label="第 3 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
+        <p class="feedback" role="status"></p>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">9 × (6 + 2)<br>＝ 9 × 8<br>＝ 72</p></div><div class="panel"><h4>右邊</h4><p class="formula">9 × 6 + 2<br>＝ 54 + 2<br>＝ 56</p></div></div><p class="result">72 ≠ 56，所以左邊不等於右邊。</p></div></details>
+      </article>
+      <article class="card" data-answer="=" aria-labelledby="q4">
+        <div class="card-head"><span class="number">04</span><h3 id="q4">減法和除法</h3></div>
+        <div class="comparison"><span class="expression">60 − (18 ÷ 3)</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">60 − 18 ÷ 3</span></div>
+        <div class="choices" role="group" aria-label="第 4 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
+        <p class="feedback" role="status"></p>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">60 − (18 ÷ 3)<br>＝ 60 − 6<br>＝ 54</p></div><div class="panel"><h4>右邊</h4><p class="formula">60 − 18 ÷ 3<br>＝ 60 − 6<br>＝ 54</p></div></div><p class="result">54 ＝ 54，所以左邊等於右邊。</p></div></details>
+      </article>
+      <article class="card" data-answer="≠" aria-labelledby="q5">
+        <div class="card-head"><span class="number">05</span><h3 id="q5">加法和除法</h3></div>
+        <div class="comparison"><span class="expression">(16 + 8) ÷ 4</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">16 + 8 ÷ 4</span></div>
+        <div class="choices" role="group" aria-label="第 5 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
+        <p class="feedback" role="status"></p>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">(16 + 8) ÷ 4<br>＝ 24 ÷ 4<br>＝ 6</p></div><div class="panel"><h4>右邊</h4><p class="formula">16 + 8 ÷ 4<br>＝ 16 + 2<br>＝ 18</p></div></div><p class="result">6 ≠ 18，所以左邊不等於右邊。</p></div></details>
+      </article>
+      <article class="card" data-answer="=" aria-labelledby="q6">
+        <div class="card-head"><span class="number">06</span><h3 id="q6">兩次乘法和加法</h3></div>
+        <div class="comparison"><span class="expression">3 × 8 + 5 × 2</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">(3 × 8) + (5 × 2)</span></div>
+        <div class="choices" role="group" aria-label="第 6 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
+        <p class="feedback" role="status"></p>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">3 × 8 + 5 × 2<br>＝ 24 + 5 × 2<br>＝ 24 + 10<br>＝ 34</p></div><div class="panel"><h4>右邊</h4><p class="formula">(3 × 8) + (5 × 2)<br>＝ 24 + (5 × 2)<br>＝ 24 + 10<br>＝ 34</p></div></div><p class="result">34 ＝ 34，所以左邊等於右邊。</p></div></details>
+      </article>
+      <article class="card" data-answer="≠" aria-labelledby="q7">
+        <div class="card-head"><span class="number">07</span><h3 id="q7">除法和乘法</h3></div>
+        <div class="comparison"><span class="expression">42 ÷ 7 × 3</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">42 ÷ (7 × 3)</span></div>
+        <div class="choices" role="group" aria-label="第 7 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
+        <p class="feedback" role="status"></p>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">42 ÷ 7 × 3<br>＝ 6 × 3<br>＝ 18</p></div><div class="panel"><h4>右邊</h4><p class="formula">42 ÷ (7 × 3)<br>＝ 42 ÷ 21<br>＝ 2</p></div></div><p class="result">18 ≠ 2，所以左邊不等於右邊。</p></div></details>
+      </article>
+      <article class="card" data-answer="=" aria-labelledby="q8">
+        <div class="card-head"><span class="number">08</span><h3 id="q8">連續減法</h3></div>
+        <div class="comparison"><span class="expression">50 − 8 − 7</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">(50 − 8) − 7</span></div>
+        <div class="choices" role="group" aria-label="第 8 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
+        <p class="feedback" role="status"></p>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">50 − 8 − 7<br>＝ 42 − 7<br>＝ 35</p></div><div class="panel"><h4>右邊</h4><p class="formula">(50 − 8) − 7<br>＝ 42 − 7<br>＝ 35</p></div></div><p class="result">35 ＝ 35，所以左邊等於右邊。</p></div></details>
+      </article>
+      <article class="card" data-answer="=" aria-labelledby="q9">
+        <div class="card-head"><span class="number">09</span><h3 id="q9">加法和減法</h3></div>
+        <div class="comparison"><span class="expression">18 + 6 − 4</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">18 + (6 − 4)</span></div>
+        <div class="choices" role="group" aria-label="第 9 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
+        <p class="feedback" role="status"></p>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">18 + 6 − 4<br>＝ 24 − 4<br>＝ 20</p></div><div class="panel"><h4>右邊</h4><p class="formula">18 + (6 − 4)<br>＝ 18 + 2<br>＝ 20</p></div></div><p class="result">20 ＝ 20，所以左邊等於右邊。</p></div></details>
+      </article>
+      <article class="card" data-answer="≠" aria-labelledby="q10">
+        <div class="card-head"><span class="number">10</span><h3 id="q10">減法和加法</h3></div>
+        <div class="comparison"><span class="expression">45 − (12 + 8)</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">45 − 12 + 8</span></div>
+        <div class="choices" role="group" aria-label="第 10 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
+        <p class="feedback" role="status"></p>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">45 − (12 + 8)<br>＝ 45 − 20<br>＝ 25</p></div><div class="panel"><h4>右邊</h4><p class="formula">45 − 12 + 8<br>＝ 33 + 8<br>＝ 41</p></div></div><p class="result">25 ≠ 41，所以左邊不等於右邊。</p></div></details>
+      </article>
+      <article class="card" data-answer="=" aria-labelledby="q11">
+        <div class="card-head"><span class="number">11</span><h3 id="q11">乘法和減法</h3></div>
+        <div class="comparison"><span class="expression">14 × 3 − 6</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">(14 × 3) − 6</span></div>
+        <div class="choices" role="group" aria-label="第 11 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
+        <p class="feedback" role="status"></p>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">14 × 3 − 6<br>＝ 42 − 6<br>＝ 36</p></div><div class="panel"><h4>右邊</h4><p class="formula">(14 × 3) − 6<br>＝ 42 − 6<br>＝ 36</p></div></div><p class="result">36 ＝ 36，所以左邊等於右邊。</p></div></details>
+      </article>
+      <article class="card" data-answer="≠" aria-labelledby="q12">
+        <div class="card-head"><span class="number">12</span><h3 id="q12">除法和加法</h3></div>
+        <div class="comparison"><span class="expression">72 ÷ (8 + 1)</span><span class="unknown" aria-label="比較符號">？</span><span class="expression">72 ÷ 8 + 1</span></div>
+        <div class="choices" role="group" aria-label="第 12 題的比較符號" hidden><button type="button" class="choice" data-value="=" aria-pressed="false">＝ 等於</button><button type="button" class="choice" data-value="≠" aria-pressed="false">≠ 不等於</button></div>
+        <p class="feedback" role="status"></p>
+        <details class="solution"><summary>查看答案與計算步驟</summary><div class="solution-body"><div class="worked-steps"><div class="panel"><h4>左邊</h4><p class="formula">72 ÷ (8 + 1)<br>＝ 72 ÷ 9<br>＝ 8</p></div><div class="panel"><h4>右邊</h4><p class="formula">72 ÷ 8 + 1<br>＝ 9 + 1<br>＝ 10</p></div></div><p class="result">8 ≠ 10，所以左邊不等於右邊。</p></div></details>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap">算式相似，先算的地方不一定相同。</footer>
+  <script>
+    document.querySelectorAll('.card[data-answer]').forEach(card => {
+      const choices = card.querySelector('.choices');
+      const feedback = card.querySelector('.feedback');
+      const buttons = Array.from(choices.querySelectorAll('button'));
+      buttons.forEach(button => {
+        button.addEventListener('click', () => {
+          buttons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+          const correct = button.dataset.value === card.dataset.answer;
+          feedback.dataset.correct = String(correct);
+          feedback.textContent = correct ? '答對了！' : '再想一想，哪一步應該先算？';
+        });
+      });
+      choices.hidden = false;
+    });
+  </script>
+</body>
+</html>
