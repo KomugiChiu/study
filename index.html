@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#51439a">
-  <meta name="description" content="國小四年級學習小書房，分為國語與數學兩區：康軒四上、四下成語、四上句型與第九課課文解析，以及四則運算、三角形和分數。">
-  <title>學習小書房｜國語與數學</title>
+  <meta name="description" content="國小四年級學習小書房：國語成語、句型與課文解析，數學四則運算、三角形和分數，南一社會四上第三、四單元，以及康軒自然四上第三、四單元重點。">
+  <title>學習小書房｜國語、數學、社會與自然</title>
   <style>
     :root { color-scheme: light; --ink: #28243c; --muted: #625f74; --purple: #51439a; --green: #17624f; --border: #dfdce9; }
     * { box-sizing: border-box; }
@@ -37,7 +37,11 @@
     .group-heading p { margin: 0; font-size: 15px; color: var(--muted); }
     .group-heading .group-mark { height: 36px; width: 36px; border-radius: 10px; display: grid; place-items: center; background: #efecfb; color: var(--purple); font-weight: 800; font-family: serif; }
     .math-group .group-mark { background: #e7f2ed; color: var(--green); }
-    .subject-jumps { display: flex; gap: 12px; margin-top: 22px; }
+    .social-group .group-mark { background: #e7f2ed; color: var(--green); }
+    .science-group .group-mark { background: #efecfb; color: var(--purple); }
+    .subject.social { --accent: var(--green); --tint: #e7f2ed; }
+    .subject.science { --accent: var(--purple); --tint: #efecfb; }
+    .subject-jumps { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
     .subject-jumps a { color: var(--purple); text-decoration: none; border: 1px solid var(--border); border-radius: 9px; background: white; padding: 7px 18px; font-size: 15px; font-weight: 700; }
     .subject-jumps a:last-child { color: var(--green); }
     .subject-jumps a:hover { background: #eeecf6; }
@@ -78,7 +82,7 @@
       <p class="eyebrow">每天學一點，慢慢變熟練</p>
       <h1 id="page-title">今天，<br><span>想練習哪一個？</span></h1>
       <p class="intro">讀懂一道題，認識一個成語，說好一句話。<br>選一個主題開始，用自己的步調，把每個小地方想清楚。</p>
-      <nav class="subject-jumps" aria-label="學科選擇"><a href="#chinese">國語學習</a><a href="#math">數學練習</a></nav>
+      <nav class="subject-jumps" aria-label="學科選擇"><a href="#chinese">國語學習</a><a href="#math">數學練習</a><a href="#social">社會重點</a><a href="#science">自然重點</a></nav>
     </section>
     <section class="subject-group" id="chinese" aria-labelledby="chinese-group-title">
       <header class="group-heading"><span class="group-mark" aria-hidden="true">語</span><div><h2 id="chinese-group-title">國語</h2><p>康軒四年級 · 成語、句型與課文解析</p></div></header>
@@ -137,6 +141,28 @@
         <ul class="tags" aria-label="分數學習內容"><li>假分數互換</li><li>分數數線</li><li>整數相除</li><li>小測驗</li></ul>
         <a class="start" href="./fractions.html">開始認識分數</a>
       </article>
+      </div>
+    </section>
+    <section class="subject-group social-group" id="social" aria-labelledby="social-group-title">
+      <header class="group-heading"><span class="group-mark" aria-hidden="true">社</span><div><h2 id="social-group-title">社會</h2><p>南一四上 · 家鄉景觀與節慶</p></div></header>
+      <div class="subjects">
+        <article class="subject social" aria-labelledby="social-title">
+          <div class="subject-head"><span class="subject-icon" aria-hidden="true">鄉</span><div><p class="subject-label">社會 · 南一四上第三、四單元</p><h3 id="social-title">景觀與節慶</h3></div></div>
+          <p class="description">認識家鄉景觀和家鄉的節慶：自然與人文景觀、傳統與特色節慶、現代節日分類。</p>
+          <ul class="tags" aria-label="社會學習內容"><li>景觀變遷</li><li>傳統節慶</li><li>名詞解釋</li><li>心智圖</li><li>小測驗</li></ul>
+          <a class="start" href="./social-4a-unit3-4.html">開始社會複習</a>
+        </article>
+      </div>
+    </section>
+    <section class="subject-group science-group" id="science" aria-labelledby="science-group-title">
+      <header class="group-heading"><span class="group-mark" aria-hidden="true">自</span><div><h2 id="science-group-title">自然</h2><p>康軒四上 · 聲光現象與電路</p></div></header>
+      <div class="subjects">
+        <article class="subject science" aria-labelledby="science-title">
+          <div class="subject-head"><span class="subject-icon" aria-hidden="true">光</span><div><p class="subject-label">自然 · 康軒四上第三、四單元</p><h3 id="science-title">聲光與電路</h3></div></div>
+          <p class="description">有趣的聲光現象和好玩的電路：聲音振動、光的反射、通路斷路、串聯與並聯。</p>
+          <ul class="tags" aria-label="自然學習內容"><li>影子實驗</li><li>電路圖</li><li>名詞解釋</li><li>心智圖</li><li>小測驗</li></ul>
+          <a class="start" href="./science-4a-unit3-4.html">開始自然複習</a>
+        </article>
       </div>
     </section>
     <aside class="tip"><strong>學習小提醒</strong><span>先自己想一想，再看解說。學會之後，試著用自己的話說給家人聽。</span></aside>
